@@ -15,6 +15,22 @@ const studentsInfo = [
   { firstname: "Emily", lastname: "Davis", score: 88 },
 ];
 
+
+
+function sortedByScore(studentsInfo) {
+  for (let i = 0; i < studentsInfo.length; i++) {
+    for (let j = 0; j < studentsInfo.length -1 -i; j++) {
+      if(studentsInfo[j].score < studentsInfo[j+1].score) {
+        let temp = studentsInfo[j]
+        studentsInfo[j] = studentsInfo[j+1]
+        studentsInfo[j+1] = temp
+      }
+    }
+  }
+  return studentsInfo
+}
+
+
 const result = sortedByScore(studentsInfo);
 console.log(result);
 /*
